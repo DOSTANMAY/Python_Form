@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <style>
+    body { font-family: Arial; background: #f9fafb; padding: 40px; }
+    table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #2563eb; color: white; }
+    tr:hover { background: #f3f4f6; }
+    img { width: 80px; border-radius: 8px; }
+    a.btn {
+      padding: 5px 10px;
+      text-decoration: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 14px;
+    }
+    .update { background: #10b981; }
+    .delete { background: #ef4444; }
+  </style>
+</head>
+<body>
+  <h2>Admin Dashboard</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:green;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Message</th>
+        <th>Image</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <td>{{ e.sno }}</td>
+        <td>{{ e.name }}</td>
+        <td>{{ e.phn }}</td>
+        <td>{{ e.msg }}</td>
+        <td>
+          {% if e.image %}
+            <img src="{{ url_for('static', filename='uploads/' + e.image) }}" alt="Image">
+          {% else %}
+            No Image
+          {% endif %}
+        </td>
+        <td>{{ e.date_created.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>
+          <a href="{{ url_for('update', sno=e.sno) }}" class="btn update">Edit</a>
+          <a href="{{ url_for('delete', sno=e.sno) }}" class="btn delete" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

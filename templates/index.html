@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your Info</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #080710;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .background {
+      position: absolute;
+      width: 430px;
+      height: 520px;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+    }
+
+    .background .shape {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .shape:first-child {
+      background: linear-gradient(135deg, #1845ad, #23a2f6);
+      width: 200px;
+      height: 200px;
+      left: -80px;
+      top: -80px;
+    }
+
+    .shape:last-child {
+      background: linear-gradient(135deg, #ff512f, #f09819);
+      width: 200px;
+      height: 200px;
+      right: -30px;
+      bottom: -80px;
+    }
+
+    form {
+      position: relative;
+      width: 400px;
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+      padding: 50px 35px;
+      z-index: 10;
+    }
+
+    form * {
+      color: #fff;
+      letter-spacing: 0.5px;
+      border: none;
+      outline: none;
+    }
+
+    form h3 {
+      text-align: center;
+      font-weight: 500;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #e5e5e5;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 70px;
+    }
+
+    ::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      background-color: #ffffff;
+      color: #080710;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e0e0e0;
+    }
+
+    .msg, .error {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .msg { color: #00ffcc; }
+    .error { color: #ff8080; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      body {
+        padding: 20px;
+        height: auto;
+      }
+
+      .background {
+        display: none;
+      }
+
+      form {
+        width: 100%;
+        height: auto;
+        padding: 30px 25px;
+        box-shadow: 0 0 20px rgba(8, 7, 16, 0.4);
+      }
+
+      form h3 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background">
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data">
+    <h3>Submit Your Info</h3>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p class="msg">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <label for="name">Your Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
+
+    <label for="phn">Phone Number</label>
+    <input type="text" name="phn" placeholder="Phone Number"
+         pattern="[0-9]{10}" title="Enter 10 digit number only" required>
+
+    <label for="msg">Message</label>
+    <textarea name="msg" placeholder="Enter your message" required></textarea>
+
+    <label for="image">Upload Image</label>
+    <input type="file" name="image" accept=".jpg,.jpeg,.png">
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
